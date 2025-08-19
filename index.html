@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WaterSense (กรมชลประทาน)</title>
+  <meta name="description" content="ระบบ WaterSense: แสดงข้อมูลระดับน้ำจากกรมชลประทาน">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" type="image/png" href="Water.jpg">
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="wrap">
+      <div class="brand">💧 WaterSense (RID)</div>
+      <nav aria-label="เมนูหลัก">
+        <a href="#status">สถานะ</a>
+        <a href="#map">แผนที่</a>
+        <a href="#trend">แนวโน้ม</a>
+        <a href="#alerts">การแจ้งเตือน</a>
+        <a href="#about">เกี่ยวกับระบบ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" role="main">
+    <section id="status" class="card">
+      <h1>แดชบอร์ดระดับน้ำ (ข้อมูลกรมชลประทาน)</h1>
+      <p class="muted">
+        <strong>WaterSense</strong> — อัปเดตข้อมูลจาก <em>กรมชลประทาน</em> ทุก ๆ 5 นาที,
+        เกณฑ์แจ้งเตือนตั้งไว้ที่ <code>ระดับน้ำ ≥ 1.20 เมตร</code>.
+      </p>
+      <div class="stats">
+        <div class="stat">
+          <div class="k" id="stat-stations">–</div>
+          <div class="l">อ่างเก็บน้ำ</div>
+        </div>
+        <div class="stat">
+          <div class="k" id="stat-online">-</div>
+          <div class="l">อัปเดตล่าสุด</div>
+        </div>
+        <div class="stat">
+          <div class="k" id="stat-alerts">–</div>
+          <div class="l">อ่างเก็บน้ำเกินเกณฑ์</div>
+        </div>
+        <div class="stat">
+          <div class="k" id="stat-updated">—</div>
+          <div class="l">เวลาอัปเดต</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="map" class="card">
+      <h2>แผนที่อ่างเก็บน้ำ</h2>
+      <p class="muted">ข้อมูลจริงจากกรมชลประทาน</p>
+      <div class="map" id="map-canvas" aria-label="แผนที่แสดงอ่างเก็บน้ำ"></div>
+      <div class="legend">
+        <span class="dot ok"></span> ปกติ
+        <span class="dot warn"></span> เฝ้าระวัง
+        <span class="dot alert"></span> แจ้งเตือน
+      </div>
+    </section>
+
+    <section id="trend" class="card">
+      <h2>แนวโน้มปริมาณน้ำ (5 จุดเฉลี่ย)</h2>
+      <canvas id="trend-canvas" width="1024" height="320" aria-label="กราฟเส้นแนวโน้มระดับน้ำ"></canvas>
+      <div class="note">ข้อมูลจริงจาก API ของกรมชลประทาน</div>
+    </section>
+
+    <section id="alerts" class="card">
+      <h2>การแจ้งเตือนล่าสุด</h2>
+      <ul id="alert-list" class="alerts" aria-live="polite" aria-relevant="additions"></ul>
+      <details class="note">
+        <summary><strong>เกณฑ์การแจ้งเตือน</strong></summary>
+        <ul>
+          <li>ระดับน้ำ &ge; <strong>1.20 m</strong> → <em>Alert</em></li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="about" class="card">
+      <h2>เกี่ยวกับระบบ WaterSense</h2>
+      <p>
+        ระบบตรวจวัดและแสดงผลข้อมูลระดับน้ำจากกรมชลประทาน (RID) เพื่อช่วยในการติดตามสถานการณ์น้ำ
+      </p>
+    </section>
+    
+  </main>
+
+  <footer class="wrap">
+    <div class="foot">
+      <div>© WaterSense By Jakkrit</div>
+      <div class="small muted">ข้อมูล: กรมชลประทาน (RID Open Data)</div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
